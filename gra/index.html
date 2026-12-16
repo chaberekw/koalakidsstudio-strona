@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
@@ -15,41 +15,78 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="canonical" href="https://koalakidsstudio.pl/gra/">
+<link rel="preload" href="/fonts/baloo-2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/style.css">
 <style>
-  :root{--green:#176b4d;--red:#c93b3b;--cream:#fff8ec;--ink:#24312b}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(#e8f6ee,var(--cream));color:var(--ink);min-height:100vh}
-  main{max-width:560px;margin:0 auto;padding:24px 16px 40px;text-align:center}
-  h1{font-size:2rem;margin:.2em 0}
-  p{font-size:1.1rem;line-height:1.45}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
-  .card{aspect-ratio:1;border:0;border-radius:20px;background:var(--green);color:#fff;font-size:3rem;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .15s,background .15s}
-  .card:active{transform:scale(.96)}
-  .card.open{background:#fff;border:3px solid var(--green)}
-  .card.done{background:#ffe3a3;border:3px solid #e8a93d;cursor:default}
-  .card:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid var(--red);outline-offset:3px}
-  #status{min-height:1.6em;font-weight:700;font-size:1.2rem}
-  .btn{display:inline-block;margin:8px 4px;padding:14px 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font-size:1.1rem;font-weight:700;text-decoration:none;cursor:pointer}
-  .btn.secondary{background:var(--green)}
-  footer{font-size:.9rem;opacity:.75;margin-top:28px}
+  /* gra w stylu strony: karty jak „naklejki” piosenek — granatowy obrys i cień, kolory marki */
+  .gra { padding-block: 40px 56px; }
+  .gra article { max-width: 640px; margin-inline: auto; text-align: center; background: var(--papier); border: 3px solid var(--granat); border-radius: 20px; box-shadow: 6px 6px 0 var(--granat); padding: clamp(20px, 5vw, 44px); }
+  .gra h1 { font-size: clamp(2.4rem, 8vw, 3.8rem); }
+  .gra .wstep { font-weight: 700; margin: 12px auto 0; max-width: 34ch; }
+  #status { min-height: 1.6em; margin: 18px 0 0; font: 800 1.35rem/1.2 var(--f-tytul); }
+  .plansza { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 440px; margin: 22px auto 26px; }
+  .card { aspect-ratio: 1; display: grid; place-items: center; padding: 0; cursor: pointer; font-size: clamp(2.2rem, 11vw, 3.4rem); line-height: 1; background: var(--niebo); border: 3px solid var(--granat); border-radius: 18px; box-shadow: 4px 4px 0 var(--granat); transition: transform .12s ease, box-shadow .12s ease, background .12s; }
+  .card img { width: 58%; height: auto; filter: drop-shadow(2px 3px 0 rgba(27, 42, 74, .18)); }
+  .card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--granat); }
+  .card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--granat); }
+  .card.open { background: var(--papier); }
+  .card.done { background: var(--mieta); cursor: default; transform: none; box-shadow: 4px 4px 0 var(--granat); }
+  .koniec { margin-bottom: 18px; padding: 18px; background: var(--slonce); border: 3px solid var(--granat); border-radius: 18px; }
+  .koniec p { margin: 0 0 12px; font-weight: 700; }
+  .koniec .brawo { font: 800 1.6rem/1.2 var(--f-tytul); }
+  .gra .przyciski { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .gra .uwaga { margin: 24px 0 0; color: var(--tekst-cichy); font-size: .95rem; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
 </head>
 <body>
-<main>
-  <div aria-hidden="true" style="font-size:3rem">🐨🎄</div>
-  <h1>Świąteczne pary</h1>
-  <p>Dotykaj kart i znajdź takie same obrazki. Grajcie razem — rodzic z dzieckiem!</p>
-  <p id="status" aria-live="polite">Znajdź pierwszą parę!</p>
-  <div class="grid" id="grid"></div>
-  <div id="finish" hidden>
-    <p><strong>Brawo! Wszystkie pary znalezione! 🎉</strong></p>
-    <p>Ja mówię: „Wesołych!” Wy mówicie: „Świąt!”</p>
-    <a class="btn" href="https://www.youtube.com/watch?v=YMj7vTiVdlg">▶ Posłuchaj „Wesołych Świąt!”</a>
+<header class="gora mala">
+  <div class="wrap menu">
+    <a class="marka" href="/"><img src="/img/logo-maly.webp" width="52" height="57" alt=""><span class="obrys">Koala Kids Studio</span></a>
+    <nav aria-label="Menu">
+      <a href="/#piosenki">Piosenki</a>
+      <a href="/gra/" aria-current="page">Gry i zabawy</a>
+      <a href="/#rodzice">Dla rodziców</a>
+      <a class="przycisk" href="https://www.youtube.com/@koalakidsstudiopl?sub_confirmation=1" data-goatcounter-click="klik-subskrybuj-gra">Subskrybuj</a>
+    </nav>
   </div>
-  <button class="btn secondary" id="again" type="button">Zagraj jeszcze raz</button>
-  <footer><a href="/">Koala Kids Studio</a> • Nowa piosenka w każdą sobotę o 8:00 • Gra nie zbiera danych osobowych i nie używa plików cookie — liczymy tylko odwiedziny (<a href="/polityka-prywatnosci.html">polityka prywatności</a>).</footer>
+</header>
+
+<main class="wrap gra">
+  <article>
+    <h1 class="obrys">Świąteczne pary</h1>
+    <p class="wstep">Dotykaj kart i znajdź takie same obrazki. Grajcie razem — rodzic z dzieckiem!</p>
+    <p id="status" aria-live="polite">Znajdź pierwszą parę!</p>
+    <div class="plansza" id="grid"></div>
+    <div class="koniec" id="finish" hidden>
+      <p class="brawo">Brawo! Wszystkie pary znalezione! 🎉</p>
+      <p>Ja mówię: „Wesołych!” Wy mówicie: „Świąt!”</p>
+      <a class="przycisk jasny" href="https://www.youtube.com/watch?v=YMj7vTiVdlg" data-goatcounter-click="klik-gra-wesolych-swiat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#1b2a4a"/><path d="M10 8.8v6.4l5.6-3.2z" fill="#ffd93d"/></svg>
+        Posłuchaj „Wesołych Świąt!”
+      </a>
+    </div>
+    <div class="przyciski"><button class="przycisk" id="again" type="button">Zagraj jeszcze raz</button></div>
+    <p class="uwaga">Gra nie zbiera danych osobowych i nie używa plików cookie — liczymy tylko odwiedziny (<a href="/polityka-prywatnosci.html">polityka prywatności</a>).</p>
+  </article>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Koala Kids Studio • Nowa piosenka w każdą sobotę o 8:00</span>
+    <nav aria-label="Stopka">
+      <a href="/">Strona główna</a>
+      <a href="https://www.youtube.com/@koalakidsstudiopl">YouTube</a>
+      <a href="/polityka-prywatnosci.html">Polityka prywatności</a>
+    </nav>
+  </div>
+</footer>
+
 <script>
+const TYL='<img src="/img/logo-maly.webp" alt="" width="52" height="57">';
 const icons=["🐨","🎄","🔔","🐱","⭐","🎁"];
 const grid=document.getElementById("grid"),statusEl=document.getElementById("status"),finish=document.getElementById("finish");
 let first=null,lock=false,found=0;
@@ -59,7 +96,7 @@ function start(){
   statusEl.textContent="Znajdź pierwszą parę!";
   shuffle([...icons,...icons]).forEach(icon=>{
     const b=document.createElement("button");
-    b.type="button";b.className="card";b.textContent="❄️";b.dataset.icon=icon;
+    b.type="button";b.className="card";b.innerHTML=TYL;b.dataset.icon=icon;
     b.setAttribute("aria-label","Zakryta karta");
     b.addEventListener("click",()=>flip(b));
     grid.appendChild(b);
@@ -78,7 +115,7 @@ function flip(card){
   }else{
     lock=true;statusEl.textContent="Spróbuj jeszcze raz!";
     const a=first;first=null;
-    setTimeout(()=>{[a,card].forEach(c=>{c.classList.remove("open");c.textContent="❄️";c.setAttribute("aria-label","Zakryta karta")});lock=false},900);
+    setTimeout(()=>{[a,card].forEach(c=>{c.classList.remove("open");c.innerHTML=TYL;c.setAttribute("aria-label","Zakryta karta")});lock=false},900);
   }
 }
 document.getElementById("again").addEventListener("click",start);
