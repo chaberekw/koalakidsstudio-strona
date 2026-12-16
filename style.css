@@ -234,3 +234,18 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
   .tekst-piosenki p { break-inside: avoid; }
   .zrodlo { font-size: 9pt; }
 }
+
+/* ---------- tematy piosenek (scripts/strona_piosenki.py, TEMATY) ---------- */
+.tematy { display: flex; flex-wrap: wrap; gap: 12px; margin: -12px 0 32px; }
+.temat { display: inline-block; font: 800 1rem/1 var(--f-tytul); padding: 10px 16px 8px; border: 3px solid var(--granat); border-radius: 999px; background: var(--papier); color: var(--granat); text-decoration: none; box-shadow: 3px 3px 0 var(--granat); }
+.temat:hover { background: var(--slonce); }
+.tematy .temat:nth-child(4n+1) { background: var(--roz); }
+.tematy .temat:nth-child(4n+2) { background: var(--slonce); }
+.tematy .temat:nth-child(4n+3) { background: var(--niebo); }
+.tematy .temat:nth-child(4n) { background: var(--mieta); }
+.temat-strona { padding-block: 40px 56px; }
+.temat-strona h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); }
+.temat-strona .wstep { font-weight: 700; font-size: 1.2rem; max-width: 60ch; margin: 14px 0 0; }
+.temat-strona .powiazane { padding-top: 28px; }
+.powiazane small { display: block; padding: 0 14px 14px; font: 400 .95rem/1.4 var(--f-tekst); color: var(--tekst-cichy); }
+.inne-tematy { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-weight: 700; }
