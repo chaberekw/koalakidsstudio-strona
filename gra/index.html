@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Świąteczne pary — Koala Kids Studio</title>
+<meta name="description" content="Prosta gra memory dla dzieci: znajdź świąteczne pary i zaśpiewaj „Wesołych Świąt!” z Koala Kids Studio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://koalakidsstudio.pl/gra/">
+<meta property="og:image" content="https://koalakidsstudio.pl/gra/og-swiateczne-pary.png">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Koala Kids Studio">
+<meta property="og:title" content="Świąteczne pary — gra Koala Kids Studio">
+<meta property="og:description" content="Zagrajcie razem! Prosta gra memory dla dziecka z rodzicem — znajdźcie wszystkie pary, a na końcu zaśpiewajcie „Wesołych Świąt!”.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+  :root{--green:#176b4d;--red:#c93b3b;--cream:#fff8ec;--ink:#24312b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(#e8f6ee,var(--cream));color:var(--ink);min-height:100vh}
+  main{max-width:560px;margin:0 auto;padding:24px 16px 40px;text-align:center}
+  h1{font-size:2rem;margin:.2em 0}
+  p{font-size:1.1rem;line-height:1.45}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+  .card{aspect-ratio:1;border:0;border-radius:20px;background:var(--green);color:#fff;font-size:3rem;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .15s,background .15s}
+  .card:active{transform:scale(.96)}
+  .card.open{background:#fff;border:3px solid var(--green)}
+  .card.done{background:#ffe3a3;border:3px solid #e8a93d;cursor:default}
+  .card:focus-visible,button:focus-visible,a:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+  #status{min-height:1.6em;font-weight:700;font-size:1.2rem}
+  .btn{display:inline-block;margin:8px 4px;padding:14px 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font-size:1.1rem;font-weight:700;text-decoration:none;cursor:pointer}
+  .btn.secondary{background:var(--green)}
+  footer{font-size:.9rem;opacity:.75;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+  <div aria-hidden="true" style="font-size:3rem">🐨🎄</div>
+  <h1>Świąteczne pary</h1>
+  <p>Dotykaj kart i znajdź takie same obrazki. Grajcie razem — rodzic z dzieckiem!</p>
+  <p id="status" aria-live="polite">Znajdź pierwszą parę!</p>
+  <div class="grid" id="grid"></div>
+  <div id="finish" hidden>
+    <p><strong>Brawo! Wszystkie pary znalezione! 🎉</strong></p>
+    <p>Ja mówię: „Wesołych!” Wy mówicie: „Świąt!”</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=YMj7vTiVdlg">▶ Posłuchaj „Wesołych Świąt!”</a>
+  </div>
+  <button class="btn secondary" id="again" type="button">Zagraj jeszcze raz</button>
+  <footer><a href="/">Koala Kids Studio</a> • Nowa piosenka w każdą sobotę o 8:00 • Gra nie zbiera żadnych danych.</footer>
+</main>
+<script>
+const icons=["🐨","🎄","🔔","🐱","⭐","🎁"];
+const grid=document.getElementById("grid"),statusEl=document.getElementById("status"),finish=document.getElementById("finish");
+let first=null,lock=false,found=0;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(){
+  first=null;lock=false;found=0;finish.hidden=true;grid.innerHTML="";
+  statusEl.textContent="Znajdź pierwszą parę!";
+  shuffle([...icons,...icons]).forEach(icon=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="card";b.textContent="❄️";b.dataset.icon=icon;
+    b.setAttribute("aria-label","Zakryta karta");
+    b.addEventListener("click",()=>flip(b));
+    grid.appendChild(b);
+  });
+}
+function flip(card){
+  if(lock||card.classList.contains("open")||card.classList.contains("done"))return;
+  card.classList.add("open");card.textContent=card.dataset.icon;
+  card.setAttribute("aria-label","Karta: "+card.dataset.icon);
+  if(!first){first=card;return}
+  if(first.dataset.icon===card.dataset.icon){
+    first.classList.add("done");card.classList.add("done");
+    first=null;found++;
+    statusEl.textContent=found===icons.length?"Brawo!":"Para! Tak trzymaj! ⭐";
+    if(found===icons.length)finish.hidden=false;
+  }else{
+    lock=true;statusEl.textContent="Spróbuj jeszcze raz!";
+    const a=first;first=null;
+    setTimeout(()=>{[a,card].forEach(c=>{c.classList.remove("open");c.textContent="❄️";c.setAttribute("aria-label","Zakryta karta")});lock=false},900);
+  }
+}
+document.getElementById("again").addEventListener("click",start);
+start();
+</script>
+</body>
+</html>
